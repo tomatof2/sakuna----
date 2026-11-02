@@ -6,3 +6,5 @@ if __name__ == '__main__':
     parser.add_argument('--as-of', default='2026-11-03')
     args = parser.parse_args()
     run(as_of=args.as_of)
+    from runs.tag_metadata import run as tag_metadata
+    tag_metadata()
