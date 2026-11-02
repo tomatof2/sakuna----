@@ -1,0 +1,37 @@
+{
+  "as_of": "2026-11-03",
+  "rows": 2806,
+  "sources": [
+    {
+      "source": "medicolle",
+      "period": "aqua",
+      "rows": 920
+    },
+    {
+      "source": "medicolle",
+      "period": "sakuna",
+      "rows": 129
+    },
+    {
+      "source": "original_excel",
+      "period": "aqua",
+      "rows": 1757
+    }
+  ],
+  "invalid_required": 0,
+  "possible_duplicate_rows": 689,
+  "provisional_identity_rows": 1757,
+  "merged_occurrences": 2460,
+  "date_conflict_occurrences": 11,
+  "history_rows": 951,
+  "candidate_songs": 645,
+  "complete_dataset": false,
+  "content_verified_against_audio": false,
+  "limitations": [
+    "Source coverage and per-stream completeness unknown.",
+    "Historical features use source-categorized karaoke with catalog song IDs and no date conflicts; provisional Excel-only rows are excluded.",
+    "No absence labels or training set are inferred.",
+    "Same-title songs and provisional Excel identities require review.",
+    "Same-day rows excluded from history; no within-day ordering assumed."
+  ]
+}
