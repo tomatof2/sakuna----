@@ -2,9 +2,22 @@
   "songs": 645,
   "streams": 314,
   "memberships": 2460,
-  "songs_with_explicit_style": 174,
-  "songs_with_category": 369,
-  "streams_with_title_theme": 59,
+  "songs_with_explicit_style": 193,
+  "songs_with_category": 430,
+  "songs_with_known_work": 261,
+  "songs_by_medium": {
+    "动画": 241,
+    "影视": 16,
+    "游戏": 4
+  },
+  "songs_by_media_basis": {
+    "unknown": 384,
+    "excel_work_mapping_unreviewed": 202,
+    "song_reference": 59
+  },
+  "songs_with_release_year": 343,
+  "release_overrides": 9,
+  "streams_with_title_theme": 64,
   "all_content_human_verified": false,
   "style_not_inferred_from_stream_theme": true
 }

@@ -2,6 +2,7 @@
 from pathlib import Path
 import argparse, hashlib, json, re, unicodedata
 from collections import defaultdict
+from datetime import date
 import pandas as pd
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -17,7 +18,7 @@ def seconds(s):
   a=[int(x) for x in str(s).split(':')];return sum(v*60**i for i,v in enumerate(reversed(a)))
  except ValueError:return ''
 def load_rows(root):
- src=json.loads((root/'data_raw/medicolle_snapshot.json').read_text())
+ src=json.loads((root/'data_raw/medicolle_snapshot.json').read_text(encoding='utf-8'))
  songs={s['id']:s for s in src['songs']};bytitle=defaultdict(list)
  for s in songs.values():bytitle[norm(s['title'])].append(s)
  meta={s['videoId']:s for s in src['video_metadata']};vs={}
@@ -48,8 +49,31 @@ def load_rows(root):
    video_type='',event_type='karaoke_candidate' if re.search(r'歌枠|歌回|singing|karaoke|うたわく|おうた',st,re.I) else 'unknown',type_basis='title_heuristic',completeness='unknown'))
  return pd.DataFrame(rows)
 
+def build_song_catalog(observations, as_of=None):
+ """Resolve metadata using valid observations before as_of, or the whole snapshot."""
+ eligible = ~observations.invalid_required
+ if as_of is not None:
+  # String comparisons are chronological only for zero-padded ISO dates.
+  if date.fromisoformat(as_of).isoformat() != as_of:
+   raise ValueError('as_of must be YYYY-MM-DD')
+  eligible &= observations.date < as_of
+ seen = observations.loc[eligible].sort_values(['date', 'stream_id', 'source_record_id'])
+ first = seen.drop_duplicates('song_id').set_index('song_id')['song_identity']
+ # A mapped Excel ID is not itself evidence of a MediColle performance.
+ official = (seen.source == 'medicolle') & (seen.song_identity == 'source_catalog')
+ preferred = pd.concat([seen.loc[official], seen.loc[~official]]).drop_duplicates('song_id')
+ catalog = preferred[['song_id', 'song_title', 'artist', 'song_identity']].copy()
+ catalog['first_song_identity'] = catalog.song_id.map(first)
+ return catalog.sort_values('song_id', ignore_index=True)
+
 def features(history,query):
  """Only dates strictly earlier than the query; same-day order is unknown."""
+ if query.empty:
+  columns=['query_month','query_weekday','hist_singing_streams','hist_total_observed_streams',
+           'hist_days_since_last','hist_days_since_first','hist_sakuna_streams','hist_aqua_streams',
+           'hist_count_30d','hist_count_90d','hist_count_365d',
+           'hist_count_last_5_observed_streams','hist_count_last_10_observed_streams']
+  return query.reindex(columns=[*query.columns,*columns])
  h=history.drop_duplicates(['stream_id','song_id']);out=[]
  h=h[h.event_type.isin(['karaoke','karaoke_candidate'])].copy()
  groups={s:g for s,g in h.groupby('song_id')}
@@ -71,6 +95,8 @@ def run(root=ROOT,as_of='2026-11-03'):
  a['needs_identity_review']=a.song_identity!='source_catalog'
  a['candidate_for_history']=~a.invalid_required & a.event_type.isin(['karaoke','karaoke_candidate'])
  a=a.sort_values(['date','stream_id','song_id','source_record_id'],kind='stable')
+ catalog=build_song_catalog(a)
+ q=build_song_catalog(a,as_of);q['date']=as_of
  # Merge corroborating observations, retaining evidence and conflicts separately.
  occurrences=[]
  for (_, _),g in a.groupby(['stream_id','song_id'],sort=True):
@@ -82,20 +108,22 @@ def run(root=ROOT,as_of='2026-11-03'):
   preferred['strict_history_eligible']=(not preferred['date_conflict'] and preferred['source']=='medicolle' and preferred['event_type']=='karaoke' and not preferred['invalid_required'])
   occurrences.append(preferred)
  occ=pd.DataFrame(occurrences)
- occ.to_csv(out/'song_occurrences.csv',index=False,encoding='utf-8-sig')
+ occ.to_csv(out/'song_occurrences.csv',index=False,encoding='utf-8-sig',lineterminator='\n')
  valid=occ[occ.strict_history_eligible].copy()
  f=features(valid,valid)
- catalog=a[['song_id','song_title','artist','song_identity']].drop_duplicates('song_id').sort_values('song_id')
- q=catalog[catalog.song_id.isin(a.loc[(a.date<as_of)&~a.invalid_required,'song_id'])].copy();q['date']=as_of
  latest=features(valid,q)
  for name,frame in [('performances',a),('historical_features',f),('next_candidates',latest),('song_catalog',catalog),('review_flags',a[a.possible_duplicate|a.invalid_required|a.needs_identity_review]),('streams',a[['stream_id','date','stream_title','event_type','completeness','stream_identity']].drop_duplicates())]:
-  frame.to_csv(out/(name+'.csv'),index=False,encoding='utf-8-sig')
+  frame.to_csv(out/(name+'.csv'),index=False,encoding='utf-8-sig',lineterminator='\n')
  report={'as_of':as_of,'rows':len(a),'sources':[dict(source=k[0],period=k[1],rows=int(v)) for k,v in a.groupby(['source','period']).size().items()],
   'invalid_required':int(a.invalid_required.sum()),'possible_duplicate_rows':int(a.possible_duplicate.sum()),
   'provisional_identity_rows':int(a.needs_identity_review.sum()),'merged_occurrences':len(occ),'date_conflict_occurrences':int(occ.date_conflict.sum()),'history_rows':len(f),'candidate_songs':len(latest),
+  'candidate_identities':{k:int(v) for k,v in latest.song_identity.value_counts().items()},
+  'candidates_with_strict_history':int((latest.hist_singing_streams>0).sum()),
+  'candidates_with_upgraded_identity':int((latest.song_identity!=latest.first_song_identity).sum()),
+  'strict_history_without_catalog_identity':int(((latest.hist_singing_streams>0)&(latest.song_identity!='source_catalog')).sum()),
   'complete_dataset':False,'content_verified_against_audio':False,
   'limitations':['Source coverage and per-stream completeness unknown.','Historical features use source-categorized karaoke with catalog song IDs and no date conflicts; provisional Excel-only rows are excluded.','No absence labels or training set are inferred.','Same-title songs and provisional Excel identities require review.','Same-day rows excluded from history; no within-day ordering assumed.']}
- (out/'validation_report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+ (out/'validation_report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
  print(json.dumps(report,ensure_ascii=False,indent=2));return a,f,latest
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--as-of',default='2026-11-03');args=p.parse_args();run(as_of=args.as_of)

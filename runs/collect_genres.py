@@ -8,7 +8,7 @@ def collect(retry_failed=False):
  titles=sorted(set(pd.read_csv(ROOT/'data_processed/song_tags.csv',keep_default_na=False).song_title))
  prior=[]
  if retry_failed:
-  doc=json.loads((ROOT/'data_raw/wikidata_genres.json').read_text())
+  doc=json.loads((ROOT/'data_raw/wikidata_genres.json').read_text(encoding='utf-8'))
   prior=[b for b in doc['batches'] if 'error' not in b]
   completed={t for b in prior for t in b['titles']}
   titles=[t for t in titles if t not in completed]
@@ -25,7 +25,7 @@ def collect(retry_failed=False):
   batches=list(ex.map(batch,[titles[i:i+10] for i in range(0,len(titles),10)]))
  batches=prior+batches
  out={'source':'https://query.wikidata.org/sparql','license':'CC0','retrieved_at':datetime.now(timezone.utc).isoformat(),'batches':batches}
- path=ROOT/'data_raw/wikidata_genres.json';temp=path.with_suffix('.tmp');temp.write_text(json.dumps(out,ensure_ascii=False,indent=2));temp.replace(path)
+ path=ROOT/'data_raw/wikidata_genres.json';temp=path.with_suffix('.tmp');temp.write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf-8');temp.replace(path)
  print('batches',len(batches),'failed',sum('error' in x for x in batches),'bindings',sum(len(x['bindings']) for x in batches))
 if __name__=='__main__':
  import argparse

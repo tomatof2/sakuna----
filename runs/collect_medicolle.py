@@ -27,6 +27,6 @@ def collect():
  out={'creators':creators,'performances':ps,'songs':[s for s in d['MediColleSongs'] if s['id'] in songs],
   'video_metadata':[v for v in metadata if v['videoId'] in vids], 'videos':[v for v in d['MediColleVideos'] if v.get('videoId') in vids],
   'provenance':{'page':page,'source_scripts':urls,'sha256':{u:hashlib.sha256(b).hexdigest() for u,b in assets.items()},'retrieved_on':datetime.now(timezone.utc).isoformat(),'completeness':'unknown'}}
- path=ROOT/'data_raw/medicolle_snapshot.json';temp=path.with_suffix('.tmp');temp.write_text(json.dumps(out,ensure_ascii=False,indent=2));temp.replace(path)
+ path=ROOT/'data_raw/medicolle_snapshot.json';temp=path.with_suffix('.tmp');temp.write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf-8');temp.replace(path)
  print(f'Saved {len(ps)} observations from {len(vids)} videos')
 if __name__=='__main__':collect()

@@ -1,18 +1,36 @@
-# Sakuna 歌回预测：数据准备
+# Sakuna 歌回预测
 
-目标是预测下一场歌回最可能演唱的前 10 首。此提交提供采集、清洗、来源追溯与历史特征，模型设计和训练由仓库所有者完成。
+目标是预测下一场歌回最可能演唱的 10 首歌曲。当前版本提供采集、清洗、历史特征和带来源的歌曲标签。模型设计和训练由仓库所有者完成。
+
+## 离线重建
+
+仓库已包含所需快照。在仓库根目录运行以下命令可以重建已提交的数据，并检查处理规则。
 
 ```powershell
 py -m pip install -r requirements.txt
-py runs/collect_medicolle.py
-py runs/tag_metadata.py
-py runs/collect_genres.py
 py sakuna.py --as-of 2026-11-03
 py -m unittest discover -s tests -v
 ```
 
-采集命令联网更新公开站点快照；清洗命令可离线运行。命令在仓库根目录执行；路径也支持从其他目录启动。`--as-of` 是候选特征的计算截止日期（Asia/Shanghai），不是已知的下一场开播日期。截止日当天的记录不参与特征。
+`--as-of` 使用上海时区，候选及其历史统计仅使用该日期之前的记录。快照回放时可换成目标日期。歌曲 ID 仍基于现有资料匹配，完整曲库和标签表包含全量信息。
 
-数据说明、字段和质量限制见 [docs/data_pipeline.md](docs/data_pipeline.md)。原始 Excel 和旧 third.csv 留作历史文件；新入口不会覆盖 third.csv。
+## 更新外部资料
 
-歌曲风格、类别、原唱、歌回主题和逐场关联见 `data_processed/song_tags.csv`、`stream_tags.csv`、`song_stream_memberships.csv`。`tag_metadata.py` 可离线重建；`collect_genres.py` 联网更新 Wikidata 风格证据。首次采集风格前先生成 song_tags.csv。
+先更新演唱记录和本地曲库，再查询风格，保证这一轮新增的歌曲也能被查询。两个采集脚本需要联网，执行时会替换对应快照。
+
+```powershell
+py runs/collect_medicolle.py
+py sakuna.py --as-of 2026-11-03
+py runs/collect_genres.py
+py runs/tag_metadata.py
+py -m unittest discover -s tests -v
+```
+
+## 如何选表
+
+- [候选歌曲](data_processed/next_candidates.csv) 的 `first_song_identity` 保留最早的匹配方式，`song_identity` 使用截止日前最佳有效来源。筛选有严格歌回历史的歌曲用 `hist_singing_streams > 0`。
+- [歌曲标签](data_processed/song_tags.csv) 包含作品名、类别、曲风、发行年代、OP/ED 等用途与证据。需要核对时可以查阅 [曲目级作品来源](data_raw/song_media_overrides.csv) 和 [作品类型映射](data_raw/work_media.csv)。
+- [歌回标签](data_processed/stream_tags.csv) 记录标题中出现的主题。[逐场关联表](data_processed/song_stream_memberships.csv) 记录每首歌在哪些场次出现。
+- [数据检查](data_processed/validation_report.json) 和 [标签覆盖率](data_processed/semantic_tag_report.json) 由脚本生成。
+
+详见 [数据说明](docs/data_pipeline.md)。原始 Excel 与旧版 `third.csv` 均保留。历史歌单完整性未知，未收录曲目不可直接视作负样本。

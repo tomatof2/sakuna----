@@ -25,6 +25,13 @@
   "date_conflict_occurrences": 11,
   "history_rows": 951,
   "candidate_songs": 645,
+  "candidate_identities": {
+    "source_catalog": 343,
+    "title_artist_provisional": 302
+  },
+  "candidates_with_strict_history": 328,
+  "candidates_with_upgraded_identity": 214,
+  "strict_history_without_catalog_identity": 0,
   "complete_dataset": false,
   "content_verified_against_audio": false,
   "limitations": [
