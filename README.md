@@ -1,6 +1,39 @@
 # Sakuna 歌回预测
 
-目标是预测下一场歌回最可能演唱的 10 首歌曲。当前版本提供采集、清洗、历史特征和带来源的歌曲标签。模型设计和训练由仓库所有者完成。
+从 Aqua 和 Sakuna 以前的歌回中，预测 Sakuna 下一场最可能重唱的 10 首歌。默认按没有主题预告的情形预测，开播前已有预告时可以指定主题。
+
+## 直接预测
+
+在仓库根目录运行以下命令。预测脚本只依赖 Python 3.10+ 标准库和仓库中的 CSV，默认先训练再输出 JSON。
+
+```powershell
+py runs/predict.py predict --as-of 2026-12-21
+py runs/predict.py predict --as-of 2026-12-21 --theme 动漫歌曲 --theme 怀旧
+```
+
+将日期换成实际的预测截止日。截止日当天及之后的记录均不参与。分数用于比较排名，不能解读成某首歌在下一场出现的百分比。
+
+### 当前快照
+
+截至 2026-12-21，仓库中最近的严格歌回为 **2026-10-15**。基于 83 场歌回的 328 首候选，[无预告预测](results/top10.json) 前三名为 **God knows...、花の塔、スパークル**。该快照未核实 10 月 15 日后是否有新歌回。
+
+| 逐场回测，每场选 10 首 | 10 场合计命中 | 场均命中 |
+|---|---:|---:|
+| 累计演唱场次基线 | 8 | 0.8 |
+| 模型，无预告 | 9 | 0.9 |
+| 假设预告已知，有主题时调整排名 | 15 | 1.5 |
+
+10 场 Sakuna 歌回共有 126 条演唱记录，按每场当时的候选池计算，能覆盖 90 条（71.4%）。同场同曲只算一次。盲猜比基线共多中 1 首，样本很少。仅 5 场有标题主题，主题带来的 6 次额外命中集中在两场，不能把这个结果当作未来表现的保证。
+
+### 训练、复用模型和回测
+
+```powershell
+py runs/predict.py train --as-of 2026-12-21 --output results/model.json
+py runs/predict.py predict --as-of 2026-12-21 --model results/model.json --output results/top10.json
+py runs/predict.py backtest --as-of 2026-12-21 --output results/backtest.json
+```
+
+模型文件保存学习到的权重和历史快照指纹。日期或输入记录改变后请重新训练，或直接省略 `--model`。[模型说明](docs/prediction.md) · [训练权重](results/model.json) · [逐场结果](results/backtest.json)
 
 ## 离线重建
 

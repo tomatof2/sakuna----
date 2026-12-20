@@ -1,0 +1,86 @@
+{
+  "version": "sakuna-mixture-v1",
+  "as_of": "2026-12-21",
+  "latest_show": "2026-10-15",
+  "candidate_count": 328,
+  "themes": [],
+  "matching_history": 0,
+  "weights": {
+    "frequency": 0.251141569902901,
+    "period": 0.15884220910853988,
+    "recent_10": 0.3036908531863402,
+    "artist": 0.2863253678022188
+  },
+  "top10": [
+    {
+      "song_id": "mc_song_0137",
+      "song_title": "God knows...",
+      "artist": "涼宮ハルヒ(C.V.平野綾)",
+      "score": 17.229449,
+      "reason": "Aqua 8 场，Sakuna 3 场，最近 10 场出现 3 次"
+    },
+    {
+      "song_id": "mc_song_0102",
+      "song_title": "花の塔",
+      "artist": "さユり",
+      "score": 15.53397,
+      "reason": "Aqua 5 场，Sakuna 3 场，最近 10 场出现 3 次"
+    },
+    {
+      "song_id": "mc_song_0116",
+      "song_title": "スパークル",
+      "artist": "RADWIMPS",
+      "score": 14.503888,
+      "reason": "Aqua 16 场，Sakuna 2 场，最近 10 场出现 2 次"
+    },
+    {
+      "song_id": "mc_song_0082",
+      "song_title": "少女レイ",
+      "artist": "初音ミク",
+      "score": 13.598101,
+      "reason": "Aqua 12 场，Sakuna 2 场，最近 10 场出现 2 次"
+    },
+    {
+      "song_id": "mc_song_1723",
+      "song_title": "I SAY YES",
+      "artist": "ICHIKO",
+      "score": 13.273331,
+      "reason": "Aqua 1 场，Sakuna 3 场，最近 10 场出现 3 次"
+    },
+    {
+      "song_id": "mc_song_0227",
+      "song_title": "ANIMA",
+      "artist": "ReoNa",
+      "score": 12.713454,
+      "reason": "Aqua 15 场，Sakuna 1 场，最近 10 场出现 1 次"
+    },
+    {
+      "song_id": "mc_song_0201",
+      "song_title": "とくべチュ、して",
+      "artist": "＝LOVE（イコールラブ）",
+      "score": 12.708171,
+      "reason": "Aqua 0 场，Sakuna 3 场，最近 10 场出现 3 次"
+    },
+    {
+      "song_id": "mc_song_0193",
+      "song_title": "Butter-Fly",
+      "artist": "和田光司",
+      "score": 12.428233,
+      "reason": "Aqua 7 场，Sakuna 2 场，最近 10 场出现 2 次"
+    },
+    {
+      "song_id": "mc_song_0088",
+      "song_title": "星座になれたら",
+      "artist": "結束バンド",
+      "score": 11.488001,
+      "reason": "Aqua 8 场，Sakuna 2 场，最近 10 场出现 2 次"
+    },
+    {
+      "song_id": "mc_song_0176",
+      "song_title": "青空のラプソディ",
+      "artist": "fhána",
+      "score": 11.297913,
+      "reason": "Aqua 5 场，Sakuna 2 场，最近 10 场出现 2 次"
+    }
+  ]
+}

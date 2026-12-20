@@ -1,4 +1,4 @@
-"""Data preparation entry point. Model construction and training are user-owned."""
+"""Rebuild the data tables. Run runs/predict.py for training and forecasts."""
 from runs.prepare_data import run
 if __name__ == '__main__':
     import argparse

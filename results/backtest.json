@@ -1,0 +1,305 @@
+{
+  "version": "sakuna-mixture-v1",
+  "as_of": "2026-12-21",
+  "show_count": 10,
+  "observed": 126,
+  "covered": 90,
+  "candidate_coverage": 0.714286,
+  "tagged_shows": 5,
+  "metrics": {
+    "model": {
+      "hits": 9,
+      "hits_per_show": 0.9,
+      "observed_recall": 0.071429
+    },
+    "frequency": {
+      "hits": 8,
+      "hits_per_show": 0.8,
+      "observed_recall": 0.063492
+    },
+    "if_theme_known": {
+      "hits": 15,
+      "hits_per_show": 1.5,
+      "observed_recall": 0.119048
+    }
+  },
+  "shows": [
+    {
+      "date": "2025-06-06",
+      "stream_id": "youtube_kU_yTQRGBlg",
+      "actual_count": 10,
+      "candidate_count": 292,
+      "covered": 6,
+      "hits": 1,
+      "baseline_hits": 0,
+      "themes": [],
+      "matching_history": 0,
+      "conditional_hits": 1,
+      "predicted_ids": [
+        "mc_song_0116",
+        "mc_song_0227",
+        "mc_song_0082",
+        "mc_song_0029",
+        "mc_song_0061",
+        "mc_song_0141",
+        "mc_song_0088",
+        "mc_song_0140",
+        "mc_song_0472",
+        "mc_song_0009"
+      ],
+      "hit_titles": [
+        "星座になれたら"
+      ]
+    },
+    {
+      "date": "2025-11-18",
+      "stream_id": "youtube_3LOm_OQnzYw",
+      "actual_count": 8,
+      "candidate_count": 296,
+      "covered": 6,
+      "hits": 3,
+      "baseline_hits": 1,
+      "themes": [],
+      "matching_history": 0,
+      "conditional_hits": 3,
+      "predicted_ids": [
+        "mc_song_0088",
+        "mc_song_0102",
+        "mc_song_0055",
+        "mc_song_0089",
+        "mc_song_0436",
+        "mc_song_0616",
+        "mc_song_0008",
+        "mc_song_0165",
+        "mc_song_0201",
+        "mc_song_0542"
+      ],
+      "hit_titles": [
+        "星座になれたら",
+        "モニタリング",
+        "とくべチュ、して"
+      ]
+    },
+    {
+      "date": "2025-12-13",
+      "stream_id": "youtube_FeSuhfZ9AI4",
+      "actual_count": 13,
+      "candidate_count": 298,
+      "covered": 12,
+      "hits": 0,
+      "baseline_hits": 1,
+      "themes": [
+        "动漫歌曲",
+        "怀旧"
+      ],
+      "matching_history": 7,
+      "conditional_hits": 3,
+      "predicted_ids": [
+        "mc_song_0088",
+        "mc_song_0201",
+        "mc_song_0008",
+        "mc_song_0622",
+        "mc_song_0055",
+        "mc_song_0102",
+        "mc_song_0089",
+        "mc_song_0056",
+        "mc_song_0436",
+        "mc_song_0616"
+      ],
+      "hit_titles": []
+    },
+    {
+      "date": "2026-01-17",
+      "stream_id": "youtube_KkZ4H7d4WOc",
+      "actual_count": 9,
+      "candidate_count": 299,
+      "covered": 4,
+      "hits": 0,
+      "baseline_hits": 0,
+      "themes": [
+        "动漫歌曲"
+      ],
+      "matching_history": 7,
+      "conditional_hits": 0,
+      "predicted_ids": [
+        "mc_song_0088",
+        "mc_song_0201",
+        "mc_song_0008",
+        "mc_song_0472",
+        "mc_song_0083",
+        "mc_song_0137",
+        "mc_song_0117",
+        "mc_song_0148",
+        "mc_song_0193",
+        "mc_song_0508"
+      ],
+      "hit_titles": []
+    },
+    {
+      "date": "2026-02-14",
+      "stream_id": "youtube_rT04s8RPNpc",
+      "actual_count": 13,
+      "candidate_count": 304,
+      "covered": 12,
+      "hits": 1,
+      "baseline_hits": 1,
+      "themes": [
+        "情人节"
+      ],
+      "matching_history": 2,
+      "conditional_hits": 1,
+      "predicted_ids": [
+        "mc_song_0088",
+        "mc_song_0472",
+        "mc_song_0592",
+        "mc_song_0201",
+        "mc_song_0008",
+        "mc_song_0083",
+        "mc_song_0117",
+        "mc_song_0508",
+        "mc_song_0137",
+        "mc_song_0133"
+      ],
+      "hit_titles": [
+        "とくべチュ、して"
+      ]
+    },
+    {
+      "date": "2026-04-25",
+      "stream_id": "youtube_K-od-aY-ZI4",
+      "actual_count": 10,
+      "candidate_count": 305,
+      "covered": 7,
+      "hits": 0,
+      "baseline_hits": 1,
+      "themes": [
+        "动漫歌曲",
+        "怀旧"
+      ],
+      "matching_history": 9,
+      "conditional_hits": 0,
+      "predicted_ids": [
+        "mc_song_0201",
+        "mc_song_0088",
+        "mc_song_0116",
+        "mc_song_0102",
+        "mc_song_0472",
+        "mc_song_0032",
+        "mc_song_0592",
+        "mc_song_0008",
+        "mc_song_0176",
+        "mc_song_0083"
+      ],
+      "hit_titles": []
+    },
+    {
+      "date": "2026-06-06",
+      "stream_id": "youtube_eCdrCaYfvQU",
+      "actual_count": 16,
+      "candidate_count": 308,
+      "covered": 8,
+      "hits": 2,
+      "baseline_hits": 2,
+      "themes": [],
+      "matching_history": 0,
+      "conditional_hits": 2,
+      "predicted_ids": [
+        "mc_song_0201",
+        "mc_song_0088",
+        "mc_song_0116",
+        "mc_song_0227",
+        "mc_song_0102",
+        "mc_song_1723",
+        "mc_song_0472",
+        "mc_song_0032",
+        "mc_song_0592",
+        "mc_song_0008"
+      ],
+      "hit_titles": [
+        "スパークル",
+        "花の塔"
+      ]
+    },
+    {
+      "date": "2026-07-25",
+      "stream_id": "youtube_odv9riWzgz8",
+      "actual_count": 14,
+      "candidate_count": 316,
+      "covered": 11,
+      "hits": 1,
+      "baseline_hits": 1,
+      "themes": [],
+      "matching_history": 0,
+      "conditional_hits": 1,
+      "predicted_ids": [
+        "mc_song_0116",
+        "mc_song_0102",
+        "mc_song_0227",
+        "mc_song_0088",
+        "mc_song_0201",
+        "mc_song_0082",
+        "mc_song_0472",
+        "mc_song_0085",
+        "mc_song_1723",
+        "mc_song_0083"
+      ],
+      "hit_titles": [
+        "少女レイ"
+      ]
+    },
+    {
+      "date": "2026-08-09",
+      "stream_id": "youtube_JIR2chv91dQ",
+      "actual_count": 12,
+      "candidate_count": 319,
+      "covered": 8,
+      "hits": 0,
+      "baseline_hits": 0,
+      "themes": [],
+      "matching_history": 0,
+      "conditional_hits": 0,
+      "predicted_ids": [
+        "mc_song_0116",
+        "mc_song_0102",
+        "mc_song_0082",
+        "mc_song_0227",
+        "mc_song_0201",
+        "mc_song_0088",
+        "mc_song_0176",
+        "mc_song_0130",
+        "mc_song_0476",
+        "mc_song_0745"
+      ],
+      "hit_titles": []
+    },
+    {
+      "date": "2026-10-15",
+      "stream_id": "youtube_S7vO7QkPms0",
+      "actual_count": 21,
+      "candidate_count": 323,
+      "covered": 16,
+      "hits": 1,
+      "baseline_hits": 1,
+      "themes": [
+        "怀旧"
+      ],
+      "matching_history": 7,
+      "conditional_hits": 4,
+      "predicted_ids": [
+        "mc_song_0116",
+        "mc_song_0082",
+        "mc_song_0102",
+        "mc_song_0227",
+        "mc_song_0201",
+        "mc_song_0137",
+        "mc_song_0088",
+        "mc_song_0176",
+        "mc_song_0436",
+        "mc_song_0130"
+      ],
+      "hit_titles": [
+        "God knows..."
+      ]
+    }
+  ]
+}

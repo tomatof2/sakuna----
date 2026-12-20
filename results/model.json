@@ -1,0 +1,14 @@
+{
+  "version": "sakuna-mixture-v1",
+  "as_of": "2026-12-21",
+  "history_sha256": "4cb878a011bdaf39d44fa45c7ae06ee3b79898c5cb52f8ccf704a806d61b5be0",
+  "history_shows": 83,
+  "training_shows": 81,
+  "training_choices": 623,
+  "weights": {
+    "frequency": 0.251141569902901,
+    "period": 0.15884220910853988,
+    "recent_10": 0.3036908531863402,
+    "artist": 0.2863253678022188
+  }
+}
