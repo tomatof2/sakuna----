@@ -2,7 +2,22 @@
 
 从 Aqua 和 Sakuna 以前的歌回中，预测 Sakuna 下一场最可能重唱的 10 首歌。默认按没有主题预告的情形预测，开播前已有预告时可以指定主题。
 
-## 直接预测
+## V3 跨歌手神经网络
+
+2026-12-23 快照含 73 场 Aqua、17 场 Sakuna 歌回，最近一场为 2026-11-09。每场盲猜 10 首，同一份新数据上 EM3 命中 15/170，V2 命中 14/170，V3 命中 **22/170（12.9%）**。看过结果后追加的 128 单元实验版命中 **23/170（13.5%）**。两个版本都未达到 30%。历史回测无法保证下一场表现。
+
+```powershell
+py -m pip install -r requirements.txt
+py runs/transfer.py predict --as-of 2026-12-23 --model results/v3/model.json
+py runs/transfer.py predict --as-of 2026-12-23 --model results/v3/wide/model.json
+py runs/transfer.py backtest --as-of 2026-12-23 --model results/v3/model.json
+```
+
+换成实际预测日即可复用预训练权重。V3 另用 `panel.csv` 和 `panel_songs.csv`，下方 V1、EM3、V2 的示例和数据更新命令仍使用原快照。
+
+[方法、局限和复现步骤](docs/transfer.md) · [V3 前十](results/v3/top10.json) · [逐场回测](results/v3/backtest.json) · [加宽版前十](results/v3/wide/top10.json)
+
+## 旧版直接预测
 
 在仓库根目录运行以下命令。使用 Python 3.10+，默认保留原版 V1。V1 和 EM3 只用标准库，V2 额外需要 NumPy。所有版本都能离线运行，省略 `--model` 时会先训练再预测。
 

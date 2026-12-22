@@ -1,0 +1,83 @@
+{
+  "version": "sakuna-transfer-v3",
+  "as_of": "2026-12-23",
+  "latest_show": "2026-11-09",
+  "candidate_count": 360,
+  "training_lists": 1789,
+  "hidden": 32,
+  "neural_weight": 1.0,
+  "themes": [],
+  "matching_history": 0,
+  "top10": [
+    {
+      "song_id": "mc_song_0116",
+      "song_title": "スパークル",
+      "artist": "RADWIMPS",
+      "score": 10.937348,
+      "reason": "Aqua 16 场，Sakuna 3 场，最近 3 场出现 0 次"
+    },
+    {
+      "song_id": "mc_song_0029",
+      "song_title": "#あくあ色ぱれっと",
+      "artist": "湊あくあ",
+      "score": 9.969765,
+      "reason": "Aqua 17 场，Sakuna 0 场，最近 3 场出现 0 次"
+    },
+    {
+      "song_id": "mc_song_0227",
+      "song_title": "ANIMA",
+      "artist": "ReoNa",
+      "score": 8.097578,
+      "reason": "Aqua 15 场，Sakuna 3 场，最近 3 场出现 0 次"
+    },
+    {
+      "song_id": "mc_song_0286",
+      "song_title": "Catch the Moment",
+      "artist": "LiSA",
+      "score": 7.982318,
+      "reason": "Aqua 3 场，Sakuna 2 场，最近 3 场出现 0 次"
+    },
+    {
+      "song_id": "mc_song_0061",
+      "song_title": "サインはB",
+      "artist": "B小町",
+      "score": 7.568024,
+      "reason": "Aqua 7 场，Sakuna 0 场，最近 3 场出现 0 次"
+    },
+    {
+      "song_id": "mc_song_0201",
+      "song_title": "とくべチュ、して",
+      "artist": "＝LOVE（イコールラブ）",
+      "score": 7.48269,
+      "reason": "Aqua 0 场，Sakuna 3 场，最近 3 场出现 0 次"
+    },
+    {
+      "song_id": "mc_song_0220",
+      "song_title": "ライラック",
+      "artist": "Mrs. GREEN APPLE",
+      "score": 7.189963,
+      "reason": "Aqua 0 场，Sakuna 4 场，最近 3 场出现 0 次"
+    },
+    {
+      "song_id": "mc_song_0472",
+      "song_title": "adrenaline!!!",
+      "artist": "TrySail",
+      "score": 6.83065,
+      "reason": "Aqua 11 场，Sakuna 1 场，最近 3 场出现 0 次"
+    },
+    {
+      "song_id": "mc_song_0032",
+      "song_title": "シルエット",
+      "artist": "KANA-BOON",
+      "score": 6.782267,
+      "reason": "Aqua 0 场，Sakuna 2 场，最近 3 场出现 0 次"
+    },
+    {
+      "song_id": "mc_song_1723",
+      "song_title": "I SAY YES",
+      "artist": "ICHIKO",
+      "score": 6.738127,
+      "reason": "Aqua 1 场，Sakuna 3 场，最近 3 场出现 1 次"
+    }
+  ]
+}

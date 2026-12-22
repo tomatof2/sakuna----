@@ -1,0 +1,83 @@
+{
+  "version": "sakuna-transfer-v3",
+  "as_of": "2026-12-23",
+  "latest_show": "2026-11-09",
+  "candidate_count": 360,
+  "training_lists": 1789,
+  "hidden": 128,
+  "neural_weight": 1.0,
+  "themes": [],
+  "matching_history": 0,
+  "top10": [
+    {
+      "song_id": "mc_song_0029",
+      "song_title": "#あくあ色ぱれっと",
+      "artist": "湊あくあ",
+      "score": 14.183004,
+      "reason": "Aqua 17 场，Sakuna 0 场，最近 3 场出现 0 次"
+    },
+    {
+      "song_id": "mc_song_0116",
+      "song_title": "スパークル",
+      "artist": "RADWIMPS",
+      "score": 11.606062,
+      "reason": "Aqua 16 场，Sakuna 3 场，最近 3 场出现 0 次"
+    },
+    {
+      "song_id": "mc_song_0227",
+      "song_title": "ANIMA",
+      "artist": "ReoNa",
+      "score": 10.343206,
+      "reason": "Aqua 15 场，Sakuna 3 场，最近 3 场出现 0 次"
+    },
+    {
+      "song_id": "mc_song_0409",
+      "song_title": "カワキヲアメク",
+      "artist": "美波",
+      "score": 10.131466,
+      "reason": "Aqua 0 场，Sakuna 1 场，最近 3 场出现 1 次"
+    },
+    {
+      "song_id": "mc_song_0271",
+      "song_title": "怪獣",
+      "artist": "サカナクション",
+      "score": 10.126333,
+      "reason": "Aqua 0 场，Sakuna 1 场，最近 3 场出现 1 次"
+    },
+    {
+      "song_id": "mc_song_0102",
+      "song_title": "花の塔",
+      "artist": "さユり",
+      "score": 9.814051,
+      "reason": "Aqua 5 场，Sakuna 5 场，最近 3 场出现 1 次"
+    },
+    {
+      "song_id": "mc_song_0088",
+      "song_title": "星座になれたら",
+      "artist": "結束バンド",
+      "score": 8.867958,
+      "reason": "Aqua 8 场，Sakuna 4 场，最近 3 场出现 1 次"
+    },
+    {
+      "song_id": "mc_song_0472",
+      "song_title": "adrenaline!!!",
+      "artist": "TrySail",
+      "score": 8.806377,
+      "reason": "Aqua 11 场，Sakuna 1 场，最近 3 场出现 0 次"
+    },
+    {
+      "song_id": "mc_song_0238",
+      "song_title": "HOT LIMIT",
+      "artist": "T.M.Revolution",
+      "score": 8.307665,
+      "reason": "Aqua 0 场，Sakuna 2 场，最近 3 场出现 1 次"
+    },
+    {
+      "song_id": "mc_song_0082",
+      "song_title": "少女レイ",
+      "artist": "初音ミク",
+      "score": 8.245558,
+      "reason": "Aqua 12 场，Sakuna 2 场，最近 3 场出现 0 次"
+    }
+  ]
+}
