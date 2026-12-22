@@ -13,6 +13,7 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / 'data_processed'
 VERSION = 'sakuna-mixture-v1'
+SHORT_VERSION = 'sakuna-mixture-em3'
 EXPERTS = ('frequency', 'period', 'recent_10', 'artist')
 K = 10
 THEME_PRIOR = 2.0
@@ -59,8 +60,9 @@ def load_shows(folder, cutoff):
 class History:
     """A candidate exists only after its first qualifying show."""
 
-    def __init__(self, past, period):
+    def __init__(self, past, period, recent_n=10):
         self.past = past
+        self.recent_n = recent_n
         self.names, self.last = {}, {}
         self.counts = {'aqua': Counter(), 'sakuna': Counter()}
         for show in past:
@@ -70,7 +72,7 @@ class History:
                 self.counts[show.period][song] += 1
         self.total = self.counts['aqua'] + self.counts['sakuna']
         self.songs = sorted(self.total)
-        self.recent = Counter(song for show in past[-10:] for song in show.songs)
+        self.recent = Counter(song for show in past[-recent_n:] for song in show.songs)
         # Split the artist's accumulated mass evenly over their known songs.
         # A missing artist gets a separate bucket, never a shared "unknown" superstar.
         artists = {song: self.names[song][1] or song for song in self.songs}
@@ -89,8 +91,12 @@ class History:
         ))[:K]
 
     def rank(self, weights, themes=frozenset()):
-        """Pool the blind model with past shows matching an explicitly supplied theme."""
         scores = {s: sum(w * p for w, p in zip(weights, vec)) for s, vec in self.vectors.items()}
+        return self.rank_scores(scores, themes)
+
+    def rank_scores(self, scores, themes=frozenset()):
+        """Pool a blind distribution with past shows matching an explicitly supplied theme."""
+        scores = dict(scores)
         matching = [show for show in self.past if themes & show.themes]
         support = Counter()
         if matching:
@@ -105,7 +111,7 @@ class History:
         for s in self.sort(scores):
             title, artist = self.names[s]
             reason = (f"Aqua {self.counts['aqua'][s]} 场，Sakuna {self.counts['sakuna'][s]} 场，"
-                      f"最近 10 场出现 {self.recent[s]} 次")
+                      f"最近 {self.recent_n} 场出现 {self.recent[s]} 次")
             if matching:
                 reason += f'，同主题 {support[s]}/{len(matching)} 场'
             top.append(dict(song_id=s, song_title=title, artist=artist,
@@ -133,14 +139,14 @@ def fit(examples):
     return weights
 
 
-def replay(shows, evaluate=False):
+def replay(shows, evaluate=False, recent_n=10):
     """Hold out a whole date, generate predictions, then add that date to training."""
     past, examples, results = [], [], []
     for _, batch in groupby(shows, key=lambda s: s.day):
         today = list(batch)
         pending = []
         for show in today:
-            h = History(past, show.period)
+            h = History(past, show.period, recent_n)
             repeated = sorted(show.songs.keys() & h.total.keys())
             if evaluate and show.period == 'sakuna':
                 weights = fit(examples)
@@ -176,8 +182,7 @@ def before(shows, as_of):
     return sorted((s for s in shows if s.day < cutoff), key=lambda s: (s.day, s.stream_id))
 
 
-def backtest(shows, as_of):
-    _, rows = replay(before(shows, as_of), evaluate=True)
+def summarize(rows, as_of, version):
     if not rows:
         raise ValueError('截止日前没有可评估的 Sakuna 歌回')
     total = sum(row['actual_count'] for row in rows)
@@ -188,9 +193,23 @@ def backtest(shows, as_of):
         hits = sum(row[key] for row in rows)
         metrics[name] = dict(hits=hits, hits_per_show=round(hits / len(rows), 4),
                              observed_recall=round(hits / total, 6))
-    return dict(version=VERSION, as_of=as_of, show_count=len(rows), observed=total,
+    return dict(version=version, as_of=as_of, show_count=len(rows), observed=total,
                 covered=covered, candidate_coverage=round(covered / total, 6),
                 tagged_shows=sum(bool(r['themes']) for r in rows), metrics=metrics, shows=rows)
+
+
+def mixture_spec(recent_n):
+    if recent_n == 10:
+        return VERSION, EXPERTS
+    if recent_n == 3:
+        return SHORT_VERSION, ('frequency', 'period', 'recent_3', 'artist')
+    raise ValueError('近期窗口须为 3 或 10')
+
+
+def backtest(shows, as_of, recent_n=10):
+    version, _ = mixture_spec(recent_n)
+    _, rows = replay(before(shows, as_of), evaluate=True, recent_n=recent_n)
+    return summarize(rows, as_of, version)
 
 
 def fingerprint(shows):
@@ -198,27 +217,29 @@ def fingerprint(shows):
     return hashlib.sha256(json.dumps(rows, ensure_ascii=False).encode('utf-8')).hexdigest()
 
 
-def train(shows, as_of):
+def train(shows, as_of, recent_n=10):
     shows = before(shows, as_of)
-    examples, _ = replay(shows)
-    return dict(version=VERSION, as_of=as_of, history_sha256=fingerprint(shows),
+    version, experts = mixture_spec(recent_n)
+    examples, _ = replay(shows, recent_n=recent_n)
+    return dict(version=version, as_of=as_of, history_sha256=fingerprint(shows),
                 history_shows=len(shows), training_shows=len(examples),
-                training_choices=sum(map(len, examples)), weights=dict(zip(EXPERTS, fit(examples))))
+                training_choices=sum(map(len, examples)), weights=dict(zip(experts, fit(examples))))
 
 
-def predict(shows, as_of, model, themes=frozenset()):
+def predict(shows, as_of, model, themes=frozenset(), recent_n=10):
     shows = before(shows, as_of)
-    if (model['version'] != VERSION or model['as_of'] != as_of or
+    version, experts = mixture_spec(recent_n)
+    if (model['version'] != version or model['as_of'] != as_of or
             model['history_sha256'] != fingerprint(shows)):
         raise ValueError('模型版本、日期或历史快照不匹配，请重新训练')
-    weights = [model['weights'][name] for name in EXPERTS]
+    weights = [model['weights'][name] for name in experts]
     if not all(math.isfinite(w) and w >= 0 for w in weights) or not math.isclose(sum(weights), 1):
         raise ValueError('模型权重无效')
-    h = History(shows, 'sakuna')
+    h = History(shows, 'sakuna', recent_n)
     if not h.songs:
         raise ValueError('截止日前没有可用的候选歌曲')
     top, matched = h.rank(weights, themes)
-    return dict(version=VERSION, as_of=as_of, latest_show=shows[-1].day,
+    return dict(version=version, as_of=as_of, latest_show=shows[-1].day,
                 candidate_count=len(h.songs), themes=sorted(themes),
                 matching_history=matched, weights=model['weights'], top10=top)
 
@@ -226,12 +247,18 @@ def predict(shows, as_of, model, themes=frozenset()):
 def main():
     parser = argparse.ArgumentParser(description='预测下一场 Sakuna 歌回，日期按上海时区计算')
     parser.add_argument('command', choices=['train', 'predict', 'backtest'])
+    parser.add_argument('--variant', choices=('v1', 'em3', 'v2'), default='v1',
+                        help='原版 EM、最近三场 EM 或三场 EM 加轻量神经网络')
+    parser.add_argument('--catalog-tags', action='store_true',
+                        help='V2 实验选项，使用现有曲库标签，不能还原历史标签可用时间')
     parser.add_argument('--as-of', required=True, help='YYYY-MM-DD，仅用此前已记录的歌回')
     parser.add_argument('--theme', action='append', default=[], help='预测时已知的主题，可重复')
     parser.add_argument('--model', type=Path, help='预测时读取同一快照下训练的 JSON')
     parser.add_argument('--output', type=Path, help='另存 UTF-8 JSON')
     parser.add_argument('--data-dir', type=Path, default=DATA)
     args = parser.parse_args()
+    if args.catalog_tags and args.variant != 'v2':
+        parser.error('--catalog-tags 仅适用于 --variant v2')
     if args.command != 'predict' and (args.theme or args.model):
         parser.error('--theme 和 --model 仅适用于 predict')
     if args.model and args.output and args.model.resolve() == args.output.resolve():
@@ -241,19 +268,34 @@ def main():
         shows = load_shows(args.data_dir, day)
         if not shows:
             raise ValueError('截止日前没有可用的歌回记录')
-        if args.command == 'backtest':
-            result = backtest(shows, day)
+        themes = frozenset(t.strip() for t in args.theme if t.strip())
+        saved = json.loads(args.model.read_text(encoding='utf-8-sig')) if args.model else None
+        if args.model and not isinstance(saved, dict):
+            raise ValueError('模型文件必须是 JSON 对象')
+        if args.variant == 'v2':
+            if __package__:
+                from . import hybrid
+            else:
+                import hybrid
+            tags = hybrid.load_tags(args.data_dir) if args.catalog_tags else None
+            if args.command == 'backtest':
+                result = hybrid.backtest(shows, day, tags)
+            else:
+                model = saved if args.model else hybrid.train(shows, day, tags)
+                result = hybrid.predict(shows, day, model, themes, tags) if args.command == 'predict' else model
         else:
-            model = (json.loads(args.model.read_text(encoding='utf-8-sig')) if args.model
-                     else train(shows, day))
-            themes = frozenset(t.strip() for t in args.theme if t.strip())
-            result = predict(shows, day, model, themes) if args.command == 'predict' else model
+            window = 3 if args.variant == 'em3' else 10
+            if args.command == 'backtest':
+                result = backtest(shows, day, window)
+            else:
+                model = saved if args.model else train(shows, day, window)
+                result = predict(shows, day, model, themes, window) if args.command == 'predict' else model
         content = json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False)
         if args.output:
             args.output.parent.mkdir(exist_ok=True, parents=True)
             args.output.write_bytes((content + '\n').encode('utf-8'))
         print(content)
-    except (OSError, ValueError, TypeError, KeyError) as error:
+    except (OSError, ValueError, TypeError, KeyError, ImportError) as error:
         parser.error(str(error))
 
 

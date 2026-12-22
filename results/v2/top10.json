@@ -1,0 +1,97 @@
+{
+  "version": "sakuna-hybrid-v2",
+  "as_of": "2026-12-23",
+  "latest_show": "2026-10-15",
+  "catalog_tags": false,
+  "candidate_count": 328,
+  "themes": [],
+  "matching_history": 0,
+  "weights": {
+    "frequency": 0.312343560685252,
+    "period": 0.15717199482219474,
+    "recent_3": 0.1858656256425414,
+    "artist": 0.34461881885001233
+  },
+  "top10": [
+    {
+      "song_id": "mc_song_0137",
+      "song_title": "God knows...",
+      "artist": "涼宮ハルヒ(C.V.平野綾)",
+      "score": 18.180222,
+      "reason": "Aqua 8 场，Sakuna 3 场，最近 3 场出现 2 次",
+      "neural_log_adjustment": -0.070682
+    },
+    {
+      "song_id": "mc_song_0082",
+      "song_title": "少女レイ",
+      "artist": "初音ミク",
+      "score": 13.523956,
+      "reason": "Aqua 12 场，Sakuna 2 场，最近 3 场出现 1 次",
+      "neural_log_adjustment": -0.057164
+    },
+    {
+      "song_id": "mc_song_0193",
+      "song_title": "Butter-Fly",
+      "artist": "和田光司",
+      "score": 12.082113,
+      "reason": "Aqua 7 场，Sakuna 2 场，最近 3 场出现 1 次",
+      "neural_log_adjustment": -0.06074
+    },
+    {
+      "song_id": "mc_song_0227",
+      "song_title": "ANIMA",
+      "artist": "ReoNa",
+      "score": 12.013199,
+      "reason": "Aqua 15 场，Sakuna 1 场，最近 3 场出现 0 次",
+      "neural_log_adjustment": -0.037115
+    },
+    {
+      "song_id": "mc_song_0238",
+      "song_title": "HOT LIMIT",
+      "artist": "T.M.Revolution",
+      "score": 11.780839,
+      "reason": "Aqua 0 场，Sakuna 2 场，最近 3 场出现 2 次",
+      "neural_log_adjustment": -0.013893
+    },
+    {
+      "song_id": "mc_song_0116",
+      "song_title": "スパークル",
+      "artist": "RADWIMPS",
+      "score": 11.073253,
+      "reason": "Aqua 16 场，Sakuna 2 场，最近 3 场出现 0 次",
+      "neural_log_adjustment": -0.034261
+    },
+    {
+      "song_id": "mc_song_0176",
+      "song_title": "青空のラプソディ",
+      "artist": "fhána",
+      "score": 10.932406,
+      "reason": "Aqua 5 场，Sakuna 2 场，最近 3 场出现 1 次",
+      "neural_log_adjustment": -0.045239
+    },
+    {
+      "song_id": "mc_song_1723",
+      "song_title": "I SAY YES",
+      "artist": "ICHIKO",
+      "score": 10.739048,
+      "reason": "Aqua 1 场，Sakuna 3 场，最近 3 场出现 1 次",
+      "neural_log_adjustment": 0.012836
+    },
+    {
+      "song_id": "mc_song_0020",
+      "song_title": "怪獣の花唄",
+      "artist": "Vaundy",
+      "score": 10.379526,
+      "reason": "Aqua 7 场，Sakuna 1 场，最近 3 场出现 1 次",
+      "neural_log_adjustment": -0.046557
+    },
+    {
+      "song_id": "mc_song_0168",
+      "song_title": "only my railgun",
+      "artist": "fripSide",
+      "score": 10.273829,
+      "reason": "Aqua 4 场，Sakuna 2 场，最近 3 场出现 1 次",
+      "neural_log_adjustment": -0.026951
+    }
+  ]
+}

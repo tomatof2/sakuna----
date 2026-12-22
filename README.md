@@ -4,7 +4,7 @@
 
 ## 直接预测
 
-在仓库根目录运行以下命令。预测脚本只依赖 Python 3.10+ 标准库和仓库中的 CSV，默认先训练再输出 JSON。
+在仓库根目录运行以下命令。使用 Python 3.10+，默认保留原版 V1。V1 和 EM3 只用标准库，V2 额外需要 NumPy。所有版本都能离线运行，省略 `--model` 时会先训练再预测。
 
 ```powershell
 py runs/predict.py predict --as-of 2026-12-21
@@ -13,7 +13,23 @@ py runs/predict.py predict --as-of 2026-12-21 --theme 动漫歌曲 --theme 怀�
 
 将日期换成实际的预测截止日。截止日当天及之后的记录均不参与。分数用于比较排名，不能解读成某首歌在下一场出现的百分比。
 
-### 当前快照
+### 快速试用 V2
+
+V2 用 3 场近期窗口和一个 104 参数的小型神经网络调整排名。只需 CPU。要复用随仓库提供的模型，保留示例中的日期。改日期或更新数据后，请移除 `--model` 重新训练。
+
+```powershell
+py -m pip install -r requirements.txt
+py runs/predict.py predict --variant v2 --as-of 2026-12-23 --model results/v2/model.json
+py runs/predict.py predict --variant v2 --as-of 2026-12-23 --theme 动漫歌曲 --theme 怀旧
+py runs/predict.py predict --variant em3 --as-of 2026-12-23
+py runs/compare.py --as-of 2026-12-23 --check-scale
+```
+
+同一份快照里，10 场 Sakuna 歌回的 100 个预测名额中，V1 命中 9 首，EM3 和 V2 各命中 10 首。若优先考虑速度，推荐 `--variant em3`。目前没有证据表明神经网络能稳定超过三场窗口的 EM。
+
+[V2 方法和耗时](docs/hybrid.md) · [V2 前十名](results/v2/top10.json) · [V2 逐场回测](results/v2/backtest.json)
+
+### 原版 V1 快照
 
 截至 2026-12-21，仓库中最近的严格歌回为 **2026-10-15**。基于 83 场歌回的 328 首候选，[无预告预测](results/top10.json) 前三名为 **God knows...、花の塔、スパークル**。该快照未核实 10 月 15 日后是否有新歌回。
 
